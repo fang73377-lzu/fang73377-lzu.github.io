@@ -10,7 +10,7 @@
 <link rel="preload" href="media/Caveat_700Bold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="media/stack/joyce.webp" as="image" fetchpriority="high">
 <link rel="preload" href="media/card.webp" as="image" fetchpriority="high">
-<link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="style.css?v=5">
 <script defer src="app.js?v=4"></script>
 </head>
 <body>
@@ -66,8 +66,14 @@
 </div>
 <div class="grid"></div>
 </section>
-<section id="about">
+<section id="about" aria-labelledby="about-title">
 <div class="wrap about-inner">
+<h2 id="about-title"><svg aria-hidden="true"><use href="#star"/></svg>About Me</h2>
+<div class="about-photos">
+<div class="portrait">
+<img src="media/portrait.webp" width="640" height="895" alt="Portrait of Fang Yitong" loading="lazy" decoding="async">
+<span class="tape" aria-hidden="true"></span>
+</div>
 <div class="turn">
 <button class="card" aria-label="Flip the business card" aria-pressed="false">
 <span class="front"><img src="media/card.webp" style="aspect-ratio:1554/1079" alt="Fang Yitong’s hand-drawn business card"></span>
@@ -75,8 +81,8 @@
 </button>
 <div class="flip-note"><svg class="icon"><use href="#twirl"/></svg>Flip my card</div>
 </div>
+</div>
 <div class="bio">
-<h2><svg aria-hidden="true"><use href="#star"/></svg>About Me</h2>
 <h3>Hi, I’m Fang Yitong.</h3>
 <p>I study visual communication design at Lanzhou University. When I’m away from my desk, I like taking photos, listening to music and playing the pipa.</p>
 <p>A circular bench in a park I knew as a child became a vinyl record on an album cover. Three rabbits sharing ears in a Dunhuang mural gave me the idea for a snake emblem. I like finding these little connections and following them into a design.</p>

@@ -104,14 +104,21 @@ h2 em.hand{margin:4px 0 0 .5em;transform:rotate(-4deg);font-size:.85em;letter-sp
 .cap strong{font-size:clamp(19px,1.43vw,26px);letter-spacing:-.015em}
 .cap small{color:#625e53;font-size:.9rem}
 #about{border-top:1px solid #17150f3b;padding:100px 0;background:#f6f1e5}
-.about-inner{display:grid;grid-template-columns:39% 49%;align-items:center;justify-content:space-evenly}
-.turn{text-align:center;perspective:1600px}
-.card{display:block;width:90%;margin:auto;aspect-ratio:1554/1079;position:relative;transform-style:preserve-3d;transform:rotate(-5deg);transition:transform .64s}
-.card[aria-pressed="true"]{transform:rotate(3deg) rotateY(180deg)}
+.about-inner{display:grid;grid-template-columns:43% 49%;grid-template-rows:1fr auto auto 1fr;justify-content:space-between}
+#about-title{grid-area:2/2}
+.bio{grid-area:3/2}
+.about-photos{grid-area:1/1/5/2;align-self:center;width:min(100%,490px);justify-self:center}
+.portrait{position:relative;width:49%;margin-left:4%;padding:2.3% 2.3% 5.2%;background:#fffef8;transform:rotate(-6deg);box-shadow:0 4px 8px #482a1729,1px 13px 23px -6px #4e2b1940}
+.portrait img{height:auto}
+.portrait .tape{height:10%;top:-4%;transform:rotate(4deg)}
+.turn{position:relative;width:63%;margin:-17% 3% 0 auto;text-align:center;perspective:1600px;container-type:inline-size}
+.card{display:block;width:100%;margin:auto;aspect-ratio:1554/1079;position:relative;transform-style:preserve-3d;transform:rotate(6deg);transition:transform .64s}
+.card[aria-pressed="true"]{transform:rotate(-3deg) rotateY(180deg)}
 .card>span{position:absolute;inset:0;backface-visibility:hidden;box-shadow:0 8px 21px #31261329}
-.back{transform:rotateY(180deg);background:#fffaf1;display:grid;place-items:center;align-content:center;gap:4%;font-size:clamp(14px,1.3vw,22px)}
-.back img{width:31%}
-.flip-note{margin-top:36px;gap:7px;justify-content:center;font-size:14px}
+.back{transform:rotateY(180deg);background:#fffaf1;display:grid;place-items:center;align-content:center;gap:3%;font-size:5.9cqw}
+.back img{width:28%}
+.back .hand{font-size:9cqw}
+.flip-note{margin-top:clamp(18px,9cqw,28px);gap:7px;justify-content:center;font-size:15px}
 .bio h3{font-size:1.5rem;margin:30px auto 12px}
 .bio p{font-size:1.05rem;line-height:1.95;margin-bottom:.7em;max-width:34em}
 .bio .contact{margin-top:12px}
@@ -185,7 +192,7 @@ nav a:after{height:3px;bottom:5px}
 h2{font-size:26px}.filters{width:100%;gap:1px;justify-content:space-between;margin:0}
 .filters button{font-size:.875rem;padding:.53em .79em}
 .grid{grid-template-columns:1fr;row-gap:30px}.cover{aspect-ratio:1.43}.cap strong{font-size:20px}
-.about-inner{display:flex;flex-direction:column-reverse;gap:50px}.turn{width:min(90%,390px)}#about{padding:54px 0}.bio h3{margin-top:24px;font-size:1.3rem}
+.about-inner{display:flex;flex-direction:column;gap:30px}.about-photos{width:min(96%,360px)}#about{padding:48px 0}.bio h3{margin-top:0;font-size:1.3rem}
 .bio p{font-size:1rem}
 footer .hand{font-size:1.4rem}footer a:last-child{font-size:14px}footer .wrap{gap:8px}
 article{padding-top:29px}.detail-bar{padding-block:9px}.detail-bar span{display:none}.lead{display:block;margin-bottom:22px}.lead h2{margin-top:14px}.lead p{max-width:none;margin-top:19px;font-size:1rem}
@@ -234,7 +241,7 @@ nav{font-size:.95rem;gap:4vw}.role{margin-left:-10%;font-size:clamp(16px,4.55vw,
 .cap{flex-direction:row;align-items:baseline;gap:3px}
 .cap strong{font-size:19px}.cap small{font-size:14px}
 .v-panel button{padding:9px 12px}.v-panel{gap:6px}
-.back strong{font-size:.86rem}.flip-note{font-size:1rem}
+.flip-note{font-size:.88rem}
 .bio h2,h2{font-size:1.9rem}
 }
 @media(max-width:440px){

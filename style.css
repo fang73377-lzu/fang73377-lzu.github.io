@@ -85,8 +85,13 @@ h2 em.hand{margin:4px 0 0 .5em;transform:rotate(-4deg);font-size:.85em;letter-sp
 .cover{aspect-ratio:1.32;overflow:hidden;display:block;background:#eae3d5;position:relative;border-radius:5px}
 .cover img{transition:transform .55s cubic-bezier(.2,.82,.32,1)}
 .tile:hover .cover img,.tile:focus-visible .cover img{transform:scale(1.054)}
-.cover.joyce{background:#fcd888}
-.cover.joyce img{width:149%;max-width:none;object-position:right;position:relative;left:-48%;object-fit:cover}
+.cover.joyce{background:#fedb7c}
+.cover.joyce img{object-position:50% 59.5%}
+.cover.reborn{background:linear-gradient(180deg,#79532d,#a37643 48%,#805b32)}
+.cover.reborn img{width:auto;aspect-ratio:842/1191;margin:auto;object-fit:contain;box-shadow:0 0 16px #40250555}
+.cover.berry{background:#191423}
+.cover.berry img{position:relative;left:-26%;top:-21%;width:150%;height:150%}
+.tile:is(:hover,:focus-visible) .cover:is(.joyce,.reborn) img{transform:none}
 .cover.iris{background:#16152f}
 .cover.iris img,.cover.movie img{object-fit:contain}
 .cover.movie{background:#020202}

@@ -1,4 +1,4 @@
-@font-face{font-family:Pen;src:url(media/Caveat_700Bold.ttf) format('truetype');font-display:swap;font-weight:700}
+@font-face{font-family:Pen;src:url(media/Caveat_700Bold.woff2) format('woff2');font-display:swap;font-weight:700}
 :root{--ink:#17150f;--yellow:#ffca29;--paper:#fcfaf4;--gutter:6.25vw}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scrollbar-gutter:stable}
@@ -201,8 +201,8 @@ nav{gap:4.5vw}.brand{width:55px}nav .black{padding:8px 11px}nav .black .icon{dis
 .role{margin-top:.65em}
 @media(max-width:700px){.role{margin-top:.45em}.stars{right:-2%;top:-5%}.zz{font-size:14px}}
 @media(max-width:370px){.filters button{padding:.55em .36em}}
-@font-face{font-family:DM;src:url(media/dm/DMSans_400Regular.ttf);font-weight:400 500;font-display:swap}
-@font-face{font-family:DM;src:url(media/dm/DMSans_700Bold.ttf);font-weight:600 900;font-display:swap}
+@font-face{font-family:DM;src:url(media/dm/DMSans_400Regular.woff2);font-weight:400 500;font-display:swap}
+@font-face{font-family:DM;src:url(media/dm/DMSans_700Bold.woff2);font-weight:600 900;font-display:swap}
 body{font-family:DM,Arial,sans-serif}
 .role{letter-spacing:-.025em;margin-left:10%;font-size:clamp(19px,1.84vw,31px)}
 nav{font-size:1.105rem}.date{letter-spacing:.01em}
@@ -248,3 +248,10 @@ nav{gap:3vw}.brand{width:43px}nav .black{padding:8px 10px}
 .options .black,.options button{font-size:.9rem;padding:.76em 1.05em;white-space:nowrap}
 }
 @media(max-width:350px){.options .icon{display:none}}
+
+/* Keep an image's space stable while it approaches the viewport. */
+.boards img{height:auto}
+.pictures button,.boards button{background:#f4f0e6}
+.pictures .wide img,.boards img{width:100%}
+.pictures img:not([src]),.boards img:not([src]){visibility:hidden}
+.cover img:not([src]){opacity:0}

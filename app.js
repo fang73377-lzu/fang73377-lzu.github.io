@@ -1,6 +1,50 @@
 const one=(s,scope=document)=>scope.querySelector(s)
 const all=s=>Array.from(document.querySelectorAll(s))
 const asset=id=>'media/'+id+'.webp'
+// Use small WebP variants for the grid and photo stack. The viewer always uses asset().
+const previewWidths = {"7769":[320,560],"6865":[512],"4933":[512],"7479":[480,824],"4551":[480,824],"7567":[480,824],"1527":[720,1140],"6861":[480,824],"4213":[480,824],"7303":[480,824],"579":[672],"7661":[480,824],"7203":[480,824],"7383":[288,512],"7391":[288,512],"7653":[512]}
+const photoSizes = {"1073":[1396,724],"1527":[1550,872],"3983":[1550,674],"4213":[1254,1254],"4217":[1550,775],"4221":[1254,1254],"4327":[1550,1069],"4551":[1071,1068],"4933":[1254,1254],"4955":[1550,872],"579":[1207,1303],"5975":[1550,870],"6607":[1254,1254],"6861":[1536,1024],"6865":[1254,1254],"7137":[1550,1550],"7199":[910,1365],"7203":[1550,949],"7207":[1550,948],"7211":[1033,1550],"7299":[877,1280],"7303":[1550,1108],"7307":[877,1280],"7379":[647,513],"7383":[1163,1550],"7391":[1163,1550],"7475":[1550,1033],"7479":[1550,1192],"7563":[1550,1033],"7567":[1550,1035],"7571":[1550,1034],"7653":[1350,1365],"7657":[1550,1275],"7661":[1450,1192],"7769":[1079,1527],"811":[700,724]}
+const preview = (id, width) => 'media/preview/'+id+'-'+width+'.webp'
+const stackSrc = id => preview(id, id===7391 ? 512 : previewWidths[id][0])
+
+function requestImage(img){
+ const id=img.dataset.image
+ if(!id||img.hasAttribute('src'))return
+ const widths=previewWidths[id]
+ const isCover=!!img.closest('.cover')
+ if(widths){
+  const sources=widths.map(w=>preview(id,w)+' '+w+'w')
+  if(!isCover)sources.push(asset(id)+' '+photoSizes[id][0]+'w')
+  // Measure after layout, including the enlarged crop on the Joyce cover.
+  img.sizes=Math.ceil(img.offsetWidth||window.innerWidth)+'px'
+  img.srcset=sources.join(', ')
+  img.onerror=()=>{
+   img.onerror=null
+   img.removeAttribute('srcset')
+   img.src=asset(id)
+  }
+ }
+ img.src=widths?preview(id,widths[0]):asset(id)
+}
+
+function nearViewport(root,margin){
+ if(!('IntersectionObserver' in window))return null
+ return new IntersectionObserver((entries,observer)=>{
+  for(const {target,isIntersecting} of entries){
+   if(!isIntersecting||!target.isConnected)continue
+   observer.unobserve(target)
+   target.querySelectorAll('img[data-image]').forEach(requestImage)
+  }
+ },{root,rootMargin:margin+'px 0px'})
+}
+const coverObserver=nearViewport(null,180)
+function watchImages(selector,observer){
+ observer?.disconnect()
+ for(const el of all(selector)){
+  if(observer)observer.observe(el)
+  else el.querySelectorAll('img[data-image]').forEach(requestImage)
+ }
+}
 const reduced=matchMedia('(prefers-reduced-motion: reduce)')
 const projects=[
  {id:'joyce',name:'Joyce',en:'The Weary Mushroom',tag:'Character Design',cat:'Illustration',cover:[1527],text:'Joyce is a shy mushroom whose cap hangs over her eyes like a heavy fringe. She loves falling asleep on her orange sofa with music playing. Bob, a tiny red mushroom who grew from one of her spores, keeps watch while she naps.',pics:[[1527,'Joyce tote bag, plush charm and mug'],[811,'Joyce with her tiny companion, Bob'],[1073,'Two outfits for Joyce']],page:4,boards:['Joyce asleep on her sofa','Character story and turnaround','Eight illustrated reactions','Costume studies','Animation storyboard and paper puppet set','Joyce merchandise']},
@@ -20,7 +64,7 @@ let pos=0,busy=false
 const prints=one('.prints'),stack=one('.stack')
 function photo(i){
  const [num,title,description]=deck[(i+deck.length)%deck.length]
- return '<span class="print" aria-hidden="true"><span class="art '+(num===579?'sofa':'')+'"><img src="'+asset(num)+'" alt="'+description+'">'+(num===579?'<span class="zz">z<sup>z</sup><sup>z</sup></span>':'')+'</span><span class="legend hand">'+title+'<svg viewBox="0 0 34 32"><path d="M18 27C13 21 2 15 3 8 5-1 15 5 17 12 18 3 30 0 31 9 32 15 24 22 18 27Z" fill="none" stroke="#15120b" stroke-linecap="round" stroke-width="2.5"/></svg></span></span>'
+ return '<span class="print" aria-hidden="true"><span class="art '+(num===579?'sofa':'')+'"><img decoding="async" src="'+stackSrc(num)+'" alt="'+description+'">'+(num===579?'<span class="zz">z<sup>z</sup><sup>z</sup></span>':'')+'</span><span class="legend hand">'+title+'<svg viewBox="0 0 34 32"><path d="M18 27C13 21 2 15 3 8 5-1 15 5 17 12 18 3 30 0 31 9 32 15 24 22 18 27Z" fill="none" stroke="#15120b" stroke-linecap="round" stroke-width="2.5"/></svg></span></span>'
 }
 function displayPhotos(){
  prints.innerHTML=photo(pos+2)+photo(pos+1)+photo(pos)
@@ -31,7 +75,7 @@ async function turn(step=1){
  if(busy)return
  busy=true
  const front=prints.lastElementChild
- const img=new Image();img.src=asset(deck[(pos+step+2)%deck.length][0])
+ const img=new Image();img.src=stackSrc(deck[(pos+(step>0?3:-1)+deck.length)%deck.length][0])
  if(!reduced.matches){
   stack.classList.add('flipping')
   await front.animate([{},{transform:'translate('+(step*70)+'%, -8%) rotate('+(step*20)+'deg)',opacity:0}],{duration:275,easing:'ease-in',fill:'forwards'}).finished
@@ -62,22 +106,30 @@ function filter(n){
  active=n
  all('.filters button').forEach((btn,j)=>btn.setAttribute('aria-pressed',n===j))
  visible=projects.filter(p=>!n||p.cat===filters[n])
- grid.innerHTML=visible.map(p=>'<a href="#work/'+p.id+'" class="tile"><span class="cover '+p.id+'">'+p.cover.map(id=>'<img loading="lazy" src="'+asset(id)+'" alt="">').join('')+'</span><span class="cap"><strong>'+p.name+'</strong><small>'+p.tag+'</small></span></a>').join('')
+ grid.innerHTML=visible.map(p=>'<a href="#work/'+p.id+'" class="tile"><span class="cover '+p.id+'">'+p.cover.map(id=>'<img data-image="'+id+'" decoding="async" alt="">').join('')+'</span><span class="cap"><strong>'+p.name+'</strong><small>'+p.tag+'</small></span></a>').join('')
+ watchImages('.tile',coverObserver)
 }
 filters.forEach((f,n)=>{const b=document.createElement('button');b.textContent=f;b.onclick=()=>filter(n);one('.filters').append(b)})
 filter(0)
 const fullName=p=>p.name+' · '+p.tag
+const detailObserver=nearViewport(detail,350)
+detail.addEventListener('close',()=>detailObserver?.disconnect())
 function show(p){
  current=p
  const next=visible[(visible.indexOf(p)+1)%visible.length]||projects[0]
  slides=[...p.pics,...p.boards.map((t,n)=>['pages/'+(p.page+n),t])]
- const picture=([src,alt],i)=>'<button class="'+((i===0&&p.id!=='pony')?'wide':'')+'" data-pic="'+i+'" aria-label="Enlarge '+alt+'"><img '+(i?'loading="lazy"':'')+' src="'+asset(src)+'" alt="'+alt+'"></button>'
+ const picture=([src,alt],i)=>{
+  const [w,h]=photoSizes[src]||[1920,1080]
+  const wide=i===0&&p.id!=='pony'
+  return '<button class="'+(wide?'wide':'')+'" data-pic="'+i+'" aria-label="Enlarge '+alt+'"><img style="aspect-ratio:'+w+'/'+h+'" data-image="'+src+'" decoding="async" alt="'+alt+'"></button>'
+ }
  one('.detail-bar span').textContent=fullName(p)
  one('.return').textContent=active?'Back to work':'All work'
  one('article').innerHTML='<div class="lead"><div><small>'+p.tag+'</small><h2 id="detailTitle">'+p.name+'</h2><span class="hand">'+p.en+'</span></div><p>'+p.text+'</p></div><div class="pictures">'+p.pics.map(picture).join('')+'</div><h3 class="subheading">Portfolio Pages</h3><div class="boards">'+slides.slice(p.pics.length).map((s,i)=>picture(s,i+p.pics.length)).join('')+'</div><a class="next-project" href="#work/'+next.id+'">Next project<b>'+next.name+'</b></a>'
  all('[data-pic]').forEach(btn=>btn.onclick=()=>{viewer.showModal();view(+btn.dataset.pic)})
  if(!detail.open)detail.showModal()
  detail.scrollTop=0
+ watchImages('article [data-pic]',detailObserver)
  one('.return').focus({preventScroll:true})
 }
 function route(){

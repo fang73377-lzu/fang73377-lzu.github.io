@@ -48,12 +48,14 @@ nav .current:after,nav a:hover:after,.return:hover:after{transform:rotate(-4deg)
 .stack:hover .print:nth-child(3){transform:rotate(2deg) translateY(-1%)}
 .art{display:block;position:relative;aspect-ratio:1;overflow:hidden;background:#efefe8}
 .art img,.cover img{height:100%;object-fit:cover}
-.art.sofa{background:radial-gradient(ellipse at 50% 80%,#d7dfac,#c4cea0 56%,#b1bd86)}
-.art.sofa:before{content:"";position:absolute;width:73%;height:11%;left:13%;bottom:10%;border-radius:50%;background:#553209;opacity:.43;filter:blur(8px)}
-.art.sofa img{position:absolute;top:1%;left:0;width:100%;height:100%;transform:scale(1.05);object-fit:cover}
-.zz{position:absolute;top:15%;left:12%;transform:rotate(-19deg);font:700 clamp(21px,2vw,37px)/1 Pen}
-.zz sup{position:absolute;top:-44%;left:91%;transform:rotate(18deg);font-size:1.12em}
-.zz sup:last-child{left:183%;top:-74%;font-size:1.3em}
+.art.joyce{background:#fed97d}
+.art.joyce img{width:94%;margin:auto;object-position:50% 38%}
+.art.berry{background:#403753}
+.art.berry:before{content:"";position:absolute;inset:-6%;background:center/cover url(media/stack/berry.webp);filter:blur(10px)}
+.art.berry img{position:relative;object-fit:contain}
+.art.reborn{background:#f4e6c7}
+.art.reborn img{object-fit:contain;padding:4%}
+
 .legend{display:flex;gap:5%;justify-content:center;align-items:center;height:17%;font-size:clamp(23px,2.35vw,40px);transform:rotate(-2deg)}
 .legend svg{width:10%;transform:rotate(-9deg)}
 .tape{position:absolute;left:27%;width:47%;height:11.5%;top:-4%;background:#f6e4b8d6;clip-path:polygon(2% 0,100% 0,98% 9%,100% 16%,98% 27%,100% 35%,99% 42%,100% 54%,98% 64%,100% 75%,98% 86%,100% 98%,0 100%,2% 88%,0 73%,2% 58%,0 45%,2% 29%,0 20%,2% 12%,0 8%);transform:rotate(-6deg);transition:opacity .15s}
@@ -176,7 +178,7 @@ nav a:after{height:3px;bottom:5px}
 .role{font-size:clamp(16px,4.3vw,21px);margin:3px 0 0 -9%;justify-content:center;gap:.88em}
 .showcase{width:min(91%,420px);left:0;margin:7px auto 0;padding-bottom:12px}
 .stack{width:54%}.stars{width:24%;top:-6%;right:0}.rays{width:10%;left:1%;top:8%}.hint{font-size:22px;left:105%;top:85%}
-.legend{font-size:clamp(19px,5vw,25px)}.zz{font-size:16px}
+.legend{font-size:clamp(19px,5vw,25px)}
 .trail{width:30%;bottom:6%}.scroll{font-size:1.2rem;margin-top:8px}.scroll svg{width:16px}
 .tear{height:30px;background-size:175% 100%}
 .work{padding:26px 0 64px}.workhead{gap:21px;margin-bottom:22px}
@@ -199,12 +201,9 @@ nav{gap:4.5vw}.brand{width:55px}nav .black{padding:8px 11px}nav .black .icon{dis
 .identity{mix-blend-mode:multiply}
 .stars{clip-path:polygon(0 0,100% 0,100% 84%,0 84%);right:-3%;top:2.5%;transform:rotate(8deg)}
 .stars img{transform:translate(-65%,-12.4%)}
-.zz{transform:rotate(-10deg);top:16%;left:11%}
-.zz sup{left:112%;top:-46%}
-.zz sup:last-child{left:250%;top:-92%}
-.art.sofa img{top:4%}
+
 .role{margin-top:.65em}
-@media(max-width:700px){.role{margin-top:.45em}.stars{right:-2%;top:-5%}.zz{font-size:14px}}
+@media(max-width:700px){.role{margin-top:.45em}.stars{right:-2%;top:-5%}}
 @media(max-width:370px){.filters button{padding:.55em .36em}}
 @font-face{font-family:DM;src:url(media/dm/DMSans_400Regular.woff2);font-weight:400 500;font-display:swap}
 @font-face{font-family:DM;src:url(media/dm/DMSans_700Bold.woff2);font-weight:600 900;font-display:swap}

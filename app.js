@@ -5,7 +5,7 @@ const asset=id=>'media/'+id+'.webp'
 const previewWidths = {"covers/reborn":[320,560],"7769":[320,560],"6865":[512],"4933":[512],"7479":[480,824],"4551":[480,824],"7567":[480,824],"1527":[720,1140],"6861":[480,824],"4213":[480,824],"7303":[480,824],"579":[672],"7661":[480,824],"7203":[480,824],"7383":[288,512],"7391":[288,512],"7653":[512]}
 const photoSizes = {"1073":[1396,724],"1527":[1550,872],"3983":[1550,674],"4213":[1254,1254],"4217":[1550,775],"4221":[1254,1254],"4327":[1550,1069],"4551":[1071,1068],"4933":[1254,1254],"4955":[1550,872],"579":[1207,1303],"5975":[1550,870],"6607":[1254,1254],"6861":[1536,1024],"6865":[1254,1254],"7137":[1550,1550],"7199":[910,1365],"7203":[1550,949],"7207":[1550,948],"7211":[1033,1550],"7299":[877,1280],"7303":[1550,1108],"7307":[877,1280],"7379":[647,513],"7383":[1163,1550],"7391":[1163,1550],"7475":[1550,1033],"7479":[1550,1192],"7563":[1550,1033],"7567":[1550,1035],"7571":[1550,1034],"7653":[1350,1365],"7657":[1550,1275],"7661":[1450,1192],"7769":[1079,1527],"811":[700,724]}
 const preview = (id, width) => 'media/preview/'+id+'-'+width+'.webp'
-const stackSrc = id => preview(id, id===7391 ? 512 : previewWidths[id][0])
+const stackSrc = id => typeof id==='string' ? asset('stack/'+id) : preview(id, id===7391 ? 512 : previewWidths[id][0])
 
 function requestImage(img){
  const id=img.dataset.image
@@ -59,12 +59,12 @@ const projects=[
  {id:'meditation',name:'Meditating for Business',en:'A Study in Gold and Red',tag:'Postcard',cat:'Objects',cover:[7479],text:'Deep red sets off the warm yellow folds of the robe. I framed the figure with a strip of intricate ornament, using gold foil to catch the light as the postcard turns.',pics:[[7479,'Foil-stamped postcard in warm light'],[7475,'Front and back of the postcard']],page:29,boards:['Postcard and original illustration']},
  {id:'movie',name:'Movie Time Is Up',en:'An Evening at the Movies',tag:'Poster Design',cat:'Illustration',cover:[7769],text:'I placed black-and-white film stills along the sides of the poster and let the hand-drawn title tumble through the crowd in yellow and pink.',pics:[[7769,'Poster for a film screening']],page:32,boards:['Film screening poster and portfolio closing page']}
 ]
-const deck=[[579,'Joyce','Joyce asleep on an orange sofa'],[6865,'Wild Strawberry','Wild Strawberry enamel pins'],[7653,'Lotus','Lotus silk scarf'],[4213,'Life Reborn','Life Reborn brooch'],[4933,'Iris','Flower stamps'],[7391,'Brother Pony','Brother Pony illustration']]
+const deck=[['joyce','Joyce','Joyce asleep on an orange sofa beneath the words “I’m tired”'],['berry','Wild Strawberry','Wild Strawberry logo and white lettering over a photograph'],[7653,'Lotus','Lotus silk scarf'],['reborn','Life Reborn','Life Reborn logo with three green and red spirals'],[4933,'Iris','Flower stamps'],[7391,'Brother Pony','Brother Pony illustration']]
 let pos=0,busy=false
 const prints=one('.prints'),stack=one('.stack')
 function photo(i){
- const [num,title,description]=deck[(i+deck.length)%deck.length]
- return '<span class="print" aria-hidden="true"><span class="art '+(num===579?'sofa':'')+'"><img decoding="async" src="'+stackSrc(num)+'" alt="'+description+'">'+(num===579?'<span class="zz">z<sup>z</sup><sup>z</sup></span>':'')+'</span><span class="legend hand">'+title+'<svg viewBox="0 0 34 32"><path d="M18 27C13 21 2 15 3 8 5-1 15 5 17 12 18 3 30 0 31 9 32 15 24 22 18 27Z" fill="none" stroke="#15120b" stroke-linecap="round" stroke-width="2.5"/></svg></span></span>'
+ const [id,title,description]=deck[(i+deck.length)%deck.length]
+ return '<span class="print" aria-hidden="true"><span class="art '+(typeof id==='string'?id:'')+'"><img decoding="async" src="'+stackSrc(id)+'" alt="'+description+'"></span><span class="legend hand">'+title+'<svg viewBox="0 0 34 32"><path d="M18 27C13 21 2 15 3 8 5-1 15 5 17 12 18 3 30 0 31 9 32 15 24 22 18 27Z" fill="none" stroke="#15120b" stroke-linecap="round" stroke-width="2.5"/></svg></span></span>'
 }
 function displayPhotos(){
  prints.innerHTML=photo(pos+2)+photo(pos+1)+photo(pos)
